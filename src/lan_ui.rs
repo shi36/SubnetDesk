@@ -77,7 +77,7 @@ pub(crate) fn lan_server_info_with_runtime(
         "port": port,
         "listen_addresses": Config::get_option("lan-listen-addresses"),
         "allowed_networks": Config::get_option("lan-allowed-networks"),
-        "discovery_enabled": Config::get_option("lan-discovery-enabled") != "N",
+        "discovery_enabled": Config::get_option("lan-discovery-enabled") == "Y",
         "service_stopped": Config::get_option("stop-service") == "Y",
         "host_permissions_ready": crate::host_permissions::ready(),
         "web_access_enabled": Config::get_option("web-access-enabled") == "Y",

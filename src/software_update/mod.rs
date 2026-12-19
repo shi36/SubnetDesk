@@ -700,7 +700,7 @@ fn is_supported_version(version: &str) -> bool {
 }
 
 fn auto_check_enabled() -> bool {
-    Config::get_option(OPTION_AUTO_CHECK) != "N"
+    Config::get_option(OPTION_AUTO_CHECK) == "Y"
 }
 
 fn auto_download_enabled() -> bool {

@@ -221,7 +221,7 @@ pub(crate) fn reply_to_discovery(
     addr: SocketAddr,
 ) -> ResultType<()> {
     if ping.cmd != "ping"
-        || Config::get_option("lan-discovery-enabled") == "N"
+        || Config::get_option("lan-discovery-enabled") != "Y"
         || !crate::lan_server::LanServer::is_discoverable()
         || !crate::lan_server::source_allowed(addr.ip())
     {
@@ -300,6 +300,9 @@ fn discovery_reply_route(
 }
 
 pub(crate) async fn discover_async() -> ResultType<()> {
+    if Config::get_option("lan-discovery-enabled") != "Y" {
+        return Ok(());
+    }
     DISCOVERY_SCAN.run(scan_discovery()).await
 }
 
